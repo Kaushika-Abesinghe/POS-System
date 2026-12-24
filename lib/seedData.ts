@@ -1,3 +1,4 @@
+import { getDefaultProductPhotoUrl } from './productImages';
 import {
   AuditLog,
   Customer,
@@ -94,7 +95,7 @@ export function createSeedData(now: Date): {
     },
   ];
 
-  const products: Product[] = [
+  const baseProducts: Product[] = [
     // Groceries
     {
       id: 'prd_01',
@@ -475,6 +476,11 @@ export function createSeedData(now: Date): {
       updatedAt: nowIso,
     },
   ];
+
+  const products: Product[] = baseProducts.map((product) => ({
+    ...product,
+    imageUrl: getDefaultProductPhotoUrl(product.sku),
+  }));
 
   const customers: Customer[] = [
     {

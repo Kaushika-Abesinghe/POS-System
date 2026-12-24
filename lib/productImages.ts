@@ -239,6 +239,37 @@ const CATEGORY_ARTWORK: Record<ProductCategory, ArtworkSpec> = {
   },
 };
 
+export const DEFAULT_PRODUCT_PHOTO_BY_SKU: Record<string, string> = {
+  'LM-1001': '/images/products/lm-1001.jpg',
+  'LM-1002': '/images/products/lm-1002.jpg',
+  'LM-1003': '/images/products/lm-1003.jpg',
+  'LM-1004': '/images/products/lm-1004.jpg',
+  'LM-1005': '/images/products/lm-1005.jpg',
+  'LM-2001': '/images/products/lm-2001.jpg',
+  'LM-2002': '/images/products/lm-2002.jpg',
+  'LM-2003': '/images/products/lm-2003.jpg',
+  'LM-2004': '/images/products/lm-2004.jpg',
+  'LM-3001': '/images/products/lm-3001.jpg',
+  'LM-3002': '/images/products/lm-3002.jpg',
+  'LM-3003': '/images/products/lm-3003.jpg',
+  'LM-3004': '/images/products/lm-3004.jpg',
+  'LM-4001': '/images/products/lm-4001.jpg',
+  'LM-4002': '/images/products/lm-4002.jpg',
+  'LM-4003': '/images/products/lm-4003.jpg',
+  'LM-4004': '/images/products/lm-4004.jpg',
+  'LM-5001': '/images/products/lm-5001.jpg',
+  'LM-5002': '/images/products/lm-5002.jpg',
+  'LM-5003': '/images/products/lm-5003.jpg',
+  'LM-6001': '/images/products/lm-6001.jpg',
+  'LM-6002': '/images/products/lm-6002.jpg',
+  'LM-6003': '/images/products/lm-6003.jpg',
+};
+
+/** Return the local example product photo path for a seeded SKU, if one exists. */
+export function getDefaultProductPhotoUrl(sku: string): string | undefined {
+  return DEFAULT_PRODUCT_PHOTO_BY_SKU[sku.trim().toUpperCase()];
+}
+
 export function getDefaultProductSvgDataUri(
   sku: string,
   category: ProductCategory

@@ -1,3 +1,4 @@
+import { getDefaultProductPhotoUrl } from './productImages';
 import { createSeedData, DEFAULT_SHOP_ID } from './seedData';
 import {
   AuditActionType,
@@ -26,6 +27,7 @@ import {
 
 const STORAGE_KEYS = {
   INITIALIZED: 'luxemart_pos_v1_initialized',
+  PHOTO_MIGRATED: 'luxemart_pos_v1_default_photos_v1',
   PRODUCTS: 'luxemart_pos_v1_products',
   SALES: 'luxemart_pos_v1_sales',
   HELD_BILLS: 'luxemart_pos_v1_held_bills',
@@ -79,7 +81,24 @@ export const dataService = {
     if (!isBrowser()) return;
     const alreadySeeded = window.localStorage.getItem(STORAGE_KEYS.INITIALIZED);
     const hasProducts = window.localStorage.getItem(STORAGE_KEYS.PRODUCTS);
-    if (alreadySeeded && hasProducts) return;
+    if (alreadySeeded && hasProducts) {
+      if (!window.localStorage.getItem(STORAGE_KEYS.PHOTO_MIGRATED)) {
+        const existingProducts = readJson<Product[]>(STORAGE_KEYS.PRODUCTS, []);
+        let changed = false;
+        const migrated = existingProducts.map((product) => {
+          if (product.imageUrl && product.imageUrl.trim()) return product;
+          const defaultPhoto = getDefaultProductPhotoUrl(product.sku);
+          if (!defaultPhoto) return product;
+          changed = true;
+          return { ...product, imageUrl: defaultPhoto };
+        });
+        if (changed) {
+          writeJson(STORAGE_KEYS.PRODUCTS, migrated);
+        }
+        window.localStorage.setItem(STORAGE_KEYS.PHOTO_MIGRATED, 'true');
+      }
+      return;
+    }
 
     const seed = createSeedData(new Date());
     writeJson(STORAGE_KEYS.PRODUCTS, seed.products);
@@ -90,6 +109,7 @@ export const dataService = {
     writeJson(STORAGE_KEYS.AUDIT_LOGS, seed.auditLogs);
     writeJson(STORAGE_KEYS.SETTINGS, seed.settings);
     window.localStorage.setItem(STORAGE_KEYS.INITIALIZED, 'true');
+    window.localStorage.setItem(STORAGE_KEYS.PHOTO_MIGRATED, 'true');
   },
 
   // Theme
@@ -722,6 +742,7 @@ export const dataService = {
     writeJson(STORAGE_KEYS.SETTINGS, d.settings);
     if (isBrowser()) {
       window.localStorage.setItem(STORAGE_KEYS.INITIALIZED, 'true');
+      window.localStorage.setItem(STORAGE_KEYS.PHOTO_MIGRATED, 'true');
     }
 
     this.addAuditLog({
@@ -743,6 +764,7 @@ export const dataService = {
     writeJson(STORAGE_KEYS.SETTINGS, seed.settings);
     if (isBrowser()) {
       window.localStorage.setItem(STORAGE_KEYS.INITIALIZED, 'true');
+      window.localStorage.setItem(STORAGE_KEYS.PHOTO_MIGRATED, 'true');
     }
     this.addAuditLog({
       ...actor,

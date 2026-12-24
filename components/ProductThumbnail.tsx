@@ -37,7 +37,7 @@ export function ProductThumbnail({
           setFailedSrc(imageUrl);
         }
       }}
-      className={`shrink-0 object-cover border border-slate-200/70 bg-slate-50 dark:border-slate-700/70 dark:bg-slate-800 ${className}`}
+      className={`shrink-0 object-cover border border-slate-200/70 bg-white dark:border-slate-700/70 dark:bg-white ${className}`}
     />
   );
 }
